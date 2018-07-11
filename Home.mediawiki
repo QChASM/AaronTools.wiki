@@ -2,7 +2,7 @@ AaronTools provides a collection of tools for automating routine tasks encounter
 
 These tools can be used either directly with a Perl script using AaronTools objects, or via a series of command-line scripts. 
 =Tutorials=
-* [[Setting up AaronTools]]*
+* [[Setting up AaronTools]]
 * [[Creating a New Ligand Type]]
 * [[Introduction to AaronTools: Command Line Scripts]]
 * [[Introduction to AaronTools: Objects]]
