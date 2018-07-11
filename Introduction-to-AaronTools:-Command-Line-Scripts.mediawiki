@@ -14,7 +14,7 @@ For example, suppose the following structure, which is a TS for a Rh-catalyzed h
 [[https://github.com/QChASM/Aaron/raw/master/images/ts1.png]]
 
 The following will replace ZDMP with (R,R)-Me-BPE:
- map_ligand ts1.xyz –l RR-Me-BPE –o ts2.xyz
+ map_ligand ts1.xyz –l RR-Me-BPE > ts2.xyz
 
 This will write the coordinates for the following structure as ts2.xyz:
 
@@ -24,7 +24,7 @@ This will write the coordinates for the following structure as ts2.xyz:
 Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace hydrogens or substituents with substituents found in the [[Substituent Library]].  If these substitutions occur on the ligand, you can either specify the atom number of the first atom of the substituent (the atom connected to the rest of the ligand) or by name.
 
 For instance, starting with ts2.xyz from above, you can replace all methyl groups on the ligand with Ph, replace the CN group starting with atom 5 by COOCH3, and replace hydrogens 7 and 8 with methyl groups:
- cat_substitute ts2.xyz –l Me=Ph -s 7,8=Me 5=COOCH3 –o ts3.xyz
+ cat_substitute ts2.xyz –l Me=Ph -s 7,8=Me 5=COOCH3 > ts3.xyz
 This will result in the following structure being written to ts3.xyz
 
 [[https://github.com/QChASM/Aaron/raw/master/images/ts3.png]]
