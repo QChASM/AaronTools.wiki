@@ -31,7 +31,7 @@ This points to the directory where Math::Vector::Real and Math::MatrixReal are i
 ===4. Change into $QCHASM and clone AaronTools from GitHub===
  cd $QCHASM
  git clone https://github.com/QChASM/Aaron.git
-===5. Run tests===
+===5. Run Simple Tests===
 To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
  cd $QCHASM/AaronTools/tests
  ./test_simple_install
