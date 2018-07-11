@@ -10,9 +10,9 @@ If you need help or have questions/comments about AaronTools, please contact us 
 =Tutorials=
 * [[Setting up AaronTools]]
 * [[Creating a New Ligand Type]]
-* [[Introduction to AaronTools: Command Line Scripts]]
-* [[Introduction to AaronTools: Objects]]
 * [[Creating a New Substituent Type]]
+* [[Introduction to AaronTools: Command Line Scripts]]
+* [[Introduction to AaronTools: Programming with AaronTools]]
 
 =Libraries=
 * [[Ligand Library]]
