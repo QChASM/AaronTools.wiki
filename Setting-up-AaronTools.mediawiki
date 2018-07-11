@@ -11,10 +11,10 @@ AaronTools is a collection of Perl modules for building, manipulating, and probi
 =Setting Up AaronTools=
 (below, we assume you are using BASH or a related shell)
 
-==Minimal Setup==
+==Minimal Install==
 If you only wish to use AaronTools to build, manipulate, and probe molecular structures and to parse Gaussian09 output files, but not submit or monitor jobs, the minimal setup is as follows:
 
-==1. Create a directory where you will keep the main files for AaronTools==
+===1. Create a directory where you will keep the main files for AaronTools===
  cd /home/group/wheeler
  mkdir QChASM
 
@@ -43,6 +43,8 @@ This will run X tests, which cover basic functionalities of AaronTools.  Ignore 
 To also enable AaronTools to submit and monitor jobs, you also need:
 #Gaussian09 (Gaussian16 support coming soon!)
 #Moab/Torque (PBS), LSF, or Slurm queuing software
+
+'''Note''': A full install of AaronTools is required for AARON.
 
 ===7. Define an environmental variable QUEUE_TYPE===
 This tells AaronTools which queuing software your cluster uses.
