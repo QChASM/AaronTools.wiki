@@ -3,10 +3,9 @@ This tutorial will walk you through setting up AaronTools.
 
 AaronTools is a collection of Perl modules for building, manipulating, and probing molecular structures, parsing Gaussian09 output files, and interacting with HPC queuing systems.
 
-=Requirements for AaronTools=
+=Minimal requirements for AaronTools=
 #Perl (reasonably recent version)
 #Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
-#AaronTools
 
 =Setting Up AaronTools=
 (below, we assume you are using BASH or a related shell)
