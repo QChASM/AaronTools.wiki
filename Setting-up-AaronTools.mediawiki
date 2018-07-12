@@ -45,6 +45,7 @@ To enable AaronTools to submit and monitor Gaussian jobs on an HPC cluster, you 
 
 '''Note''': A full install of AaronTools is required for AARON ([https://github.com/QChASM/Aaron/wiki]).
 
+'''After''' completing the steps above:
 ===7. Define an environmental variable QUEUE_TYPE===
 This tells AaronTools which queuing software your cluster uses.
 "PBS" (Moab/Torque), "Slurm", and "LSF" queue types are currently supported.
