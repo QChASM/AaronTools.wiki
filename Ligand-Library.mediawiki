@@ -5,8 +5,8 @@ Information on the structures in these libraries can be found below.
 Additionally, custom ligands can be added to a personal library.
 See [[Creating a New Ligand Type]].
 
-===[http://catalysttrends.org/AaronTools/chiral_ligands.php Chiral Ligands]===
+[http://catalysttrends.org/AaronTools/chiral_ligands.php Chiral Ligands]
 
-===[http://catalysttrends.org/AaronTools/achiral_ligands.php Achiral Ligands]===
+[http://catalysttrends.org/AaronTools/achiral_ligands.php Achiral Ligands]
 
-===[http://catalysttrends.org/AaronTools/organocatalysts.php Organocatalysts]===
+[http://catalysttrends.org/AaronTools/organocatalysts.php Organocatalysts]
