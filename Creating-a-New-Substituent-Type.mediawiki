@@ -14,7 +14,7 @@ To add a new Substituent:
 #Run 
  libadd_substituent file.xyz -t <target-index> -a <avoid-index> -c <num-confs> <rot-angle> -n sub-name
 If the number of conformers or the rotation angle are not supplied, one conformer with zero degree rotation will be assumed.
-See the [[Creating-a-New-Substituent-Type#Format_for_Substituent_XYZ_Files]] section below if a change to the number of conformers or rotation angle is desired.
+See the [[Creating-a-New-Substituent-Type#Format_for_Substituent_XYZ_Files|Format for Substituent XYZ Files]] section below if a change to the number of conformers or rotation angle is desired.
 
 For example, to extract the phenyl group from this example system, we would first identity the ''target'' atom as ''31'' and the ''avoid'' atom as ''27''. 
 Due to the symmetry for the phenyl group, we will only request two conformers, 90 degrees apart.
