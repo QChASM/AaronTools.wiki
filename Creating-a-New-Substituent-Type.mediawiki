@@ -14,7 +14,7 @@ To add a new Substituent:
 #Run 
  libadd_substituent file.xyz -t <target-index> -a <avoid-index> -c <num-confs> <rot-angle> -n sub-name
 If the number of conformers or the rotation angle are not supplied, one conformer with zero degree rotation will be assumed.
-See the [[Creating a New Substituent Type#Format for Substituent XYZ Files|Format for Substituent XYZ Files]] section below if a change to the number of conformers or rotation angle is desired.
+See the [[Creating a New Substituent Type#Format for Substituent XYZ Files]] section below if a change to the number of conformers or rotation angle is desired.
 
 For example, to extract the phenyl group from this example system, we would first identity the ''target'' atom as ''31'' and the ''avoid'' atom as ''27''. 
 Due to the symmetry for the phenyl group, we will only request two conformers, 90 degrees apart.
@@ -22,27 +22,28 @@ This would be executed via the command line as:
  libadd_substituent example.xyz -t 31 -a 27 -c 2 90 -n phenyl
 Now, our personal library contains <code>$HOME/Aaron_libs/Subs/phenyl.xyz</code>, which can be used for other tasks as you would the built-in ligands.
 
-==Ligand Naming==
+=Ligand Naming=
 Note that in this example, the phenyl group is already a built-in substituent.
 Aaron will first search for named substituents in your personal library before searching in the built-in library:
  $HOME/AARON_libs/Ligands
  $QCHASM/AaronTools/Ligands
 Thus, substituents built using this method will be used instead of built-in ones of the same name.
 
-==Format for Substituent XYZ Files==
+=Format for Substituent XYZ Files=
 Substituent files follow the format of a standard XYZ file, but with the additional conformer information in the comment line.
 The comment line should be formatted as <code>CF:NumConfs,RotAngle</code>, as seen in this phenyl example:
- 11
- CF:2,90
- C      1.408780      0.000000      0.000000
- C      2.192902     -0.484731      1.059260
- C      2.039680      0.608587     -1.100436
- C      3.584822     -0.381150      0.994992
- H      1.713119     -0.931768      1.921314
- C      3.429329      0.718638     -1.148310
- H      1.429491      0.990910     -1.916441
- C      4.212647      0.216034     -0.103289
- H      4.181388     -0.761232      1.821954
- H      3.899334      1.192009     -2.007794
- H      5.296754      0.294017     -0.141870
- 
+<pre>
+11
+CF:2,90
+C      1.408780      0.000000      0.000000
+C      2.192902     -0.484731      1.059260
+C      2.039680      0.608587     -1.100436
+C      3.584822     -0.381150      0.994992
+H      1.713119     -0.931768      1.921314
+C      3.429329      0.718638     -1.148310
+H      1.429491      0.990910     -1.916441
+C      4.212647      0.216034     -0.103289
+H      4.181388     -0.761232      1.821954
+H      3.899334      1.192009     -2.007794
+H      5.296754      0.294017     -0.141870
+</pre>
