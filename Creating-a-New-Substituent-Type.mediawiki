@@ -16,7 +16,7 @@ To add a new Substituent:
 If the number of conformers or the rotation angle are not supplied, one conformer with zero degree rotation will be assumed.
 See the [[Creating-a-New-Substituent-Type#Format_for_Substituent_XYZ_Files|Format for Substituent XYZ Files]] section below if a change to the number of conformers or rotation angle is desired.
 
-[[https://github.com/QChASM/Aaron/blob/master/images/libadd_substitute-example.png|frameless|right|upright=0.5]]
+[[https://github.com/QChASM/Aaron/blob/master/images/libadd_substitute-example.png|width=350px]]
 For example, to extract the phenyl group from this example system, we would first identity the ''target'' atom as ''31'' and the ''avoid'' atom as ''27''. 
 Due to the symmetry for the phenyl group, we will only request two conformers, 90 degrees apart.
 This would be executed via the command line as:
