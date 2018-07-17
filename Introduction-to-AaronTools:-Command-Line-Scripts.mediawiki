@@ -15,12 +15,12 @@ This may be useful for scripting purposes in which the interactive prompt is und
 For example, the following will silently overwrite the <code>geometry.xyx</code> file we created in the previous example:
  grab_coords output2.log -of geometry.xyz
 
-Finally, the ommission of a save file will simply print the geometry to <code>STDOUT</code> of the terminal:
+Finally, the omission of a save file will simply print the geometry to <code>STDOUT</code> of the terminal:
  grab_coords output.log
 
 ==Adding substituents to a simple geometry==
 Substitutions are supplied at the command line using ''key=value'' pairs. 
-The ''key'' is the target atom which will be replaced with our substituent-- the ''value''.
+The ''key'' is the target atom which will be replaced with our substituent&mdash; the ''value''.
 To list the substituents available to AaronTools, and determine the name to supply as the ''value'', the ''--available'' or ''-a'' flag is used:
  substitute -a
 
@@ -44,7 +44,7 @@ Simply identify the atom of the old substituent that connects to the rest of the
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/example.png|width=200px]]
 
-Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize LJ potential-- helpful when adding bulky subsituents or the target atom is found in a crowded region:
+Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize LJ potential&mdash; helpful when adding bulky substituents or the target atom is found in a crowded region:
  substitute tBuOH.xyz -s 3,5=tBu -m
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px|No -m flag]]
