@@ -4,8 +4,52 @@ These scripts can be used on the command-line or incorporated into other workflo
 
 =Examples=
 ==Extracting the geometry from a G09 output file==
+The <code>grab_coords</code> script can be used to extract the geometry from Gaussian input ''com'' files, Gaussian output ''log'' files, ''pdb'' files, or other ''xyz'' files.
+
+The following will save the geometry from <code>output.log</code> into the ''xyz''-formatted <code>geometry.xyz</code>
+ grab_coords output.log -o geometry.xyz
+
+To prevent unintentional overwrite, if a file already exists, the user will be presented an interactive prompt asking permission to overwrite and giving the option of providing a new name. 
+The use of the ''-of'' flag, instead of the ''-o'' flag, will force overwrite. 
+This may be useful for scripting purposes in which the interactive prompt is undesirable.
+For example, the following will silently overwrite the <code>geometry.xyx</code> file we created in the previous example:
+ grab_coords output2.log -of geometry.xyz
+
+Finally, the ommission of a save file will simply print the geometry to <code>STDOUT</code> of the terminal:
+ grab_coords output.log
 
 ==Adding substituents to a simple geometry==
+Substitutions are supplied at the command line using ''key=value'' pairs. 
+The ''key'' is the target atom which will be replaced with our substituent-- the ''value''.
+To list the substituents available to AaronTools, and determine the name to supply as the ''value'', the ''--available'' or ''-a'' flag is used:
+ substitute -a
+
+For the following examples, we will be starting with a methane molecule, with hydrogens at 1, 3, 4, and 5.
+
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/methane.png|width=200px]]
+
+To generate methanol,
+ substitute methane.xyz -s 1=OH -o methanol.xyz 
+
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/methanol.png|width=200px]]
+
+To generate t-butanol from our new methanol.xyz,
+ substitute methanol.xyz -s 3,4,5=Me -o tBuOH.xyz
+
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/tBuOH.png|width=200px]]
+
+We can also substitute substituent groups, not just hydrogens, as well as make multiple substitutions at the same time.
+Simply identify the atom of the old substituent that connects to the rest of the molecule; this is our ''target''.
+ substitute tBuOH.xyz -s 4=Et 1,3=Cl
+
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/example.png|width=200px]]
+
+Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize LJ potential-- helpful when adding bulky subsituents or the target atom is found in a crowded region:
+ substitute tBuOH.xyz -s 3,5=tBu -m
+
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px|No -m flag]]
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/with-m.png|width=300px|Using -m flag]]
+
 ==Mapping a new ligand onto a previously computed structure==
 Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace the ligand with any ligand in the [[Ligand Library]].
 
