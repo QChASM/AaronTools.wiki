@@ -47,8 +47,10 @@ Simply identify the atom of the old substituent that connects to the rest of the
 Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize LJ potential&mdash; helpful when adding bulky substituents or the target atom is found in a crowded region:
  substitute tBuOH.xyz -s 3,5=tBu -m
 
-[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px|No -m flag]]
-[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/with-m.png|width=300px|Using -m flag]]
+No ''-m'' flag:
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px]]    
+With ''-m'' flag:
+[[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/with-m.png|width=300px]]
 
 ==Mapping a new ligand onto a previously computed structure==
 Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace the ligand with any ligand in the [[Ligand Library]].
