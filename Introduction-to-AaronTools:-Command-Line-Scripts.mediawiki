@@ -49,6 +49,7 @@ Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new subst
 
 No ''-m'' flag:
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px]]    
+
 With ''-m'' flag:
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/with-m.png|width=300px]]
 
