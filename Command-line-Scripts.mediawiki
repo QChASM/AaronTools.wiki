@@ -344,7 +344,7 @@ Options:
 </pre>
 
 == libadd_ligand ==
-Adds the ligand from the xyz file to the user's local ligand library. The xyz file must be formatted properly to allow for component detection by AaronTools (see [[Building a TS Library]]).
+Adds the ligand from the xyz file to the user's local ligand library. The xyz file must be formatted properly to allow for component detection by AaronTools (see [[Creating a New Ligand Type]]).
 
 <pre>
 Usage:
