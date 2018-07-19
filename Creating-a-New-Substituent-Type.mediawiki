@@ -3,7 +3,7 @@ AaronTools is packaged with a number of substituents in the built-in [[Substitue
 Additional substituents may be easily added to your [[Personal Aaron Library]].
 
 =Adding Substituents to $HOME/AARON_libs/Subs=
-The AaronTools utility <code>libadd_substituent</code> can facilitate selection of a ligand from a provided XYZ file and add it to the personal substituent library (<code>$HOME/Aaron_libs/Subs</code>).
+The AaronTools utility <code>libadd_substituent</code> can facilitate selection of a substituent from a provided XYZ file and add it to the personal substituent library (<code>$HOME/Aaron_libs/Subs</code>).
 
 In the following sections, the ''target'' atom will refer to the atom on the substituent side of the bond connecting the substituent to the rest of the molecule.
 The ''avoid'' atom will refer to the atom on the molecule side of this bond.
@@ -21,13 +21,13 @@ For example, to extract the phenyl group from this example system, we would firs
 Due to the symmetry for the phenyl group, we will only request two conformers, 90 degrees apart.
 This would be executed via the command line as:
  libadd_substituent example.xyz -t 31 -a 27 -c 2 90 -n phenyl
-Now, our personal library contains <code>$HOME/Aaron_libs/Subs/phenyl.xyz</code>, which can be used for other tasks as you would the built-in ligands.
+Now, our personal library contains <code>$HOME/Aaron_libs/Subs/phenyl.xyz</code>, which can be used for other tasks as you would the built-in substituents from the [[Substituent Library]].
 
-=Ligand Naming=
+=Substituent Naming=
 Note that in this example, the phenyl group is already a built-in substituent.
 Aaron will first search for named substituents in your personal library before searching in the built-in library:
- $HOME/AARON_libs/Ligands
- $QCHASM/AaronTools/Ligands
+ $HOME/AARON_libs/Subs
+ $QCHASM/AaronTools/Subs
 Thus, substituents built using this method will be used instead of built-in ones of the same name.
 
 =Format for Substituent XYZ Files=
