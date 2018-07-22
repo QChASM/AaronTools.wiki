@@ -1,4 +1,3 @@
-==Information on Ligand Libraries==
 AaronTools contains a library of ligands and organocatalysts.
 Information on the structures in these libraries can be found below.
 
