@@ -2,8 +2,14 @@ AaronTools provides a collection of tools for automating routine tasks encounter
 
 These tools can be used either directly with a Perl script using AaronTools objects, or via a series of command-line scripts.
 
-The Tutorials below will walk you through setting up AaronTools as well as routine tasks.
+The Tutorials below will walk you through setting up AaronTools as well as using the command-line scripts to automate routine tasks.
 
+Future tutorials will focus on programming with AaronTools.
+
+=Minimal Requirements=
+#Perl
+#Math::MatrixReal
+#Math::Vector::Real
 
 If you need help or have questions/comments about AaronTools, please contact us at catalysttrends@uga.edu
  
@@ -12,7 +18,6 @@ If you need help or have questions/comments about AaronTools, please contact us 
 * [[Creating a New Ligand Type]]
 * [[Creating a New Substituent Type]]
 * [[Introduction to AaronTools: Command Line Scripts]]
-* [[Introduction to AaronTools: Programming with AaronTools]]
 
 =Libraries=
 * [[Ligand Library]]
