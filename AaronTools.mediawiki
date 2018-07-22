@@ -6,7 +6,7 @@ The Tutorials below will walk you through setting up AaronTools as well as using
 
 Future tutorials will focus on programming with AaronTools.
 
-=Minimal Requirements=
+==Minimal Requirements==
 #Perl
 #Math::MatrixReal
 #Math::Vector::Real
