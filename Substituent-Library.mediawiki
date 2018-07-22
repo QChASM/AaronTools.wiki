@@ -4,4 +4,4 @@ Information on the structures in this library can be found below.
 Additionally, custom substituents can be added to a personal library.
 See [[Creating a Substituent Types]].
 
-[http://catalysttrends.org/AaronTools/substituents.php Substituents]
+[http://catalysttrends.org/AaronTools/substituents.php Substituent Library]
