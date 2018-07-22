@@ -33,6 +33,8 @@ To generate methanol,
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/methanol.png|width=200px]]
 
+Notice that atom numbers are preserved to as great an extent as possible. That is, the atom being replaced is replaced with the first atom of the substituent, whereas the remainder of the substituent atoms are appended to the end of the coordinates.
+
 To generate t-butanol from our new methanol.xyz,
  substitute methanol.xyz -s 3,4,5=Me -o tBuOH.xyz
 
