@@ -112,7 +112,7 @@ Your template.job file would look like this:
  . $g09root/g09/bsd/g09.profile
  cd $GAUSS_SCRDIR
  find $PBS_O_WORKDIR -maxdepth 1 -name "*.chk" -exec cp {} . \;
- g09 -m="$G09memoryGB" -p=$numprocs $PBS_O_WORKDIR/water.com $PBS_O_WORKDIR/water.log
+ g09 -m="$G09memoryGB" -p=$numprocs $PBS_O_WORKDIR/$jobname.com $PBS_O_WORKDIR/$jobname.log
  if [ -e *.chk ]; then
    for chkfile in *.chk; do
      cp $chkfile.chk $PBS_O_WORKDIR/.
