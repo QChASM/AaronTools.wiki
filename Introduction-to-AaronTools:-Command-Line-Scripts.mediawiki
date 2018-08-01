@@ -27,17 +27,31 @@ Substitutions are supplied at the command line using ''key=value'' pairs.
 The ''key'' is the target atom which will be replaced with our substituent&mdash; the ''value''.
 To list the substituents available to AaronTools, and determine the name to supply as the ''value'', the ''--available'' or ''-a'' flag is used:
  substitute -a
+           26-F-Ph         35-CF3-Ph           35-F-Ph
+                Ad               BF2                Br
+               CCH               CF3             CH2OH
+             CHCH2               CHO                Cl
+                CN             COCH3            COOCH3
+              COOH                Et                 F
+                 H                 I               iPr
+                Me               Mes            NCH3_2
+               NH2             NHCH3              NHOH
+                NO               NO2                 O
+              OCF3                OH               OMe
+                Ph              SCH3                SH
+              SiF3              SiH3          SuperMes
+               tBu        triazole_C        triazole_N
 
-For the following examples, we will be starting with a methane molecule, with hydrogens at 1, 3, 4, and 5.
+For the following examples, we will be starting with a methane molecule (saved as 'methane.xyz'), with hydrogens at 1, 3, 4, and 5.
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/methane.png|width=200px]]
 
-To generate methanol,
+To generate methanol, we'll replace atom 1 with OH and write the new coordinates to 'methanol.xyz':
  substitute methane.xyz -s 1=OH -o methanol.xyz 
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/methanol.png|width=200px]]
 
-Notice that atom numbers are preserved to as great an extent as possible. That is, the atom being replaced is replaced with the first atom of the substituent, whereas the remainder of the substituent atoms are appended to the end of the coordinates.
+Notice that atom numbers are preserved to as great an extent as possible. That is, the atom(s) being replaced is replaced with the first atom(s) of the substituent, whereas the remainder of the substituent atoms are appended to the end of the coordinates.
 
 To generate t-butanol from our new methanol.xyz,
  substitute methanol.xyz -s 3,4,5=Me -o tBuOH.xyz
@@ -50,7 +64,7 @@ Simply identify the atom of the old substituent that connects to the rest of the
 
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/example.png|width=200px]]
 
-Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize LJ potential&mdash; helpful when adding bulky substituents or the target atom is found in a crowded region:
+Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new substituent should be rotated to minimize the Lennard-Jones potential&mdash; helpful when adding bulky substituents or the target atom is found in a crowded region:
  substitute tBuOH.xyz -s 3,5=tBu -m
 
 No ''-m'' flag:
@@ -74,7 +88,7 @@ This will write the coordinates for the following structure as ts2.xyz:
 [[https://github.com/QChASM/Aaron/raw/master/images/ts2.png]]
 
 ==Adding substituents to a 'catalysis' object==
-Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace hydrogens or substituents with substituents found in the [[Substituent Library]].  If these substitutions occur on the ligand, you can either specify the atom number of the first atom of the substituent (the atom connected to the rest of the ligand) or by name.
+Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace hydrogens or substituents with substituents found in the [http://catalysttrends.org/AaronTools/substituents.php Substituent Library].  If these substitutions occur on the ligand, you can either specify the atom number of the first atom of the substituent (the atom connected to the rest of the ligand) or by name.
 
 For instance, starting with ts2.xyz from above, you can replace all methyl groups on the ligand with Ph, replace the CN group starting with atom 5 by COOCH3, and replace hydrogens 7 and 8 with methyl groups:
  cat_substitute ts2.xyz –l Me=Ph -s 7,8=Me 5=COOCH3 > ts3.xyz
