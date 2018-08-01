@@ -1,5 +1,5 @@
 =Overview=
-AaronTools is packaged with a number of substituents in the built-in [[Substituent Library]].
+AaronTools is packaged with a number of substituents in the built-in [http://catalysttrends.org/AaronTools/substituents.php Substituent Library].
 Additional substituents may be easily added to your [[Personal Aaron Library]].
 
 =Adding Substituents to $HOME/AARON_libs/Subs=
