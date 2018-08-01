@@ -4,7 +4,7 @@ These scripts can be used on the command-line or incorporated into other workflo
 
 =Examples=
 ==Extracting the last geometry from a G09 output file==
-The <code>grab_coords</code> script can be used to extract the geometry from Gaussian input files (Cartesian Coordinates only), Gaussian output ''log'' files, ''pdb'' files, and ''xyz'' files.
+The <code>grab_coords</code> script can be used to extract the geometry from Gaussian input files (Cartesian Coordinates only), Gaussian output files, ''pdb'' files, and ''xyz'' files.
 
 The following will save the geometry from <code>output.log</code> into the ''xyz''-formatted <code>geometry.xyz</code>
  grab_coords output.log -o geometry.xyz
