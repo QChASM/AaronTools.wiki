@@ -20,6 +20,7 @@ Finally, the omission of a save file will simply print the geometry to <code>STD
 
 ==Adding substituents to a simple geometry==
 '''Note''': Substituent names are '''case sensitive'''!
+
 Substitutions are supplied at the command line using ''key=value'' pairs. 
 The ''key'' is the target atom which will be replaced with our substituent&mdash; the ''value''.
 To list the substituents available to AaronTools, and determine the name to supply as the ''value'', the ''--available'' or ''-a'' flag is used:
