@@ -1,7 +1,0 @@
-AaronTools contains a library of substituents.
-Information on the structures in this library can be found below.
-
-Additionally, custom substituents can be added to a personal library.
-See [[Creating a New Substituent Type]].
-
-[http://catalysttrends.org/AaronTools/substituents.php Substituent Library]
