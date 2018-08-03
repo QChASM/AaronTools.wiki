@@ -75,7 +75,7 @@ With ''-m'' flag:
 
 In addition to the <code>substitute</code> script, we also provide the <code>cat_substitute</code> script.
 This is more powerful, allowing for named substituents (instead of using the ''target atom'' numbering) to be replaced.
-However, it is built for cataysis systems the atoms in the ''xyz'' file must be in the appropriate order.
+However, it is built for catalysis systems the atoms in the ''xyz'' file must be in the appropriate order.
 See ''Adding substituents to a catalysis object'' below.
 
 ==Mapping a new ligand onto a previously computed structure==
@@ -107,11 +107,12 @@ The general form of the command is as follows:
  cat_screen cat.xyz -l <key=value ...> -s <key=value ...> -w dir/path
 
 The space-separated list of ''key=value'' pairs after the ''-l'' and/or ''-s'' flags will specify how to substitute the ligand and/or substrate, respectively.
-The ''key'' takes the form of atom indicies indicating where the atom or original substituent to replace begins, and the ''value'' takes the form of a comma-separated list of desired substituents.
+The ''key'' takes the form of atom indices indicating where the atom or original substituent to replace begins, analogous to the ''target'' in the ''Adding substituents to a simple geometry'' section above. 
 A comma-separated list of atom indices for the ''key'' is also allowed, and is useful for symmetric substitutions.
+The ''value'' takes the form of a comma-separated list of desired substituents.
 
 The ''-w'' flag specifies the path to the directory where the generated ''xyz'' files should be saved.
-Ommission of this flag will simply save the files to the current working directory.
+Omission of this flag will simply save the files to the current working directory.
 
 '''Example 1: Substitution with one target'''
  cat_screen cat.xyz -l 38=Me,iPr,tBu -w l-38
@@ -125,7 +126,6 @@ This will produce four total files, saving them to the current directory.
 # 38=Me and 51=OH 
 # 38=iPr and 51=H
 # 38=iPr and 51=OH.
-<code>cat_screen</code> can accept single/multiple ligand substitutions, single/multiple substrate substitutions, or a combination of these.
 
 '''Example 3: Symmetric substitution targets'''
  cat_screen cat.xyz -l 38,51=Me,iPr,tBu
@@ -133,6 +133,8 @@ This will produce three total files, saving them to the current directory:
 # 38=Me and 51=Me
 # 38=iPr and 51=iPr
 # 38=tBu and 51=tBu
+
+<code>cat_screen</code> can accept single/multiple ligand substitutions, single/multiple substrate substitutions, or a combination of these.
 
 ==Aligning two structures based on the RMSD==
 The <code>rmsd_align</code> script is used to align a ''target structure'' to a ''reference structure'', minimizing the RMSD between the two.
@@ -144,16 +146,16 @@ To simply align ''target.xyz'' to ''reference.xyz'':
 
 To align, but exclude hydrogen atoms in the RMSD, and silently overwrite the current ''target.xyz'' file:
  rmsd_align reference.xyz target.xyz -ha -o target.xyz -f
-Remember one can omit the ''-f'' flag to use the interactive prompt to handle file overwrites, if desired.
+Remember one can omit the ''-f'' flag to use the interactive prompt to handle possible file overwrites, if desired.
 
 To align the last 30 atoms of the target to the reference:
  rmsd_align reference.xyz target.xyz -t 18-48
 
 To align certain atoms of the target to certain atoms of the reference:
- rmsd_align reference.xyz target.xyz -r 15-30,35-40 -t 20-45,5-1
-This will match atoms 15-30 (inclusive) of the reference to atoms 20-45 of the target and atoms 35-40 of the reference to atoms 5, 4, 3, 2, and 1 of the target.
+ rmsd_align reference.xyz target.xyz -r 15-30,36-40 -t 20-45,5-1
+This will match atoms 15-30 (inclusive, 1-indexed) of the reference to atoms 20-45 of the target and atoms 36-40 of the reference to atoms 5, 4, 3, 2, and 1 of the target.
 
-It als is possible to request that the atoms be re-ordered when calculating the RMSD by using the ''-c'' flag (for ''change-order''). 
+It is possible to request that the atoms be re-ordered when calculating the RMSD by using the ''-c'' flag (for ''change-order''). 
 This is useful when the atom ordering from one structure to another is not conserved, or the target structure is larger than the reference structure and the additional atoms were added at the beginning of the file.
 However, this can be quite slow for large systems.
 In those cases, re-ordering the atoms manually or using the ''-t'' and ''-r'' flags will be much more efficient.

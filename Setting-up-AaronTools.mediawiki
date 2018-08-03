@@ -1,7 +1,7 @@
 =Overview=
 This tutorial will walk you through setting up AaronTools.
 
-AaronTools is a collection of Perl modules for building, manipulating, and probing molecular structures, parsing Gaussian09 and Gaussia16 output files, and interacting with HPC queuing systems.
+AaronTools is a collection of Perl modules for building, manipulating, and probing molecular structures, parsing Gaussian09 and Gaussian16 output files, and interacting with HPC queuing systems.
 
 =Minimal requirements for AaronTools=
 #Perl (reasonably recent version)
