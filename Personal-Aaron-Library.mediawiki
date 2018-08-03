@@ -1,4 +1,4 @@
-AaronTools and AARON have built-in libraries of substituents, ligands, and TS libraries.
+AaronTools and AARON have built-in libraries of substituents, ligands, and TS template structures.
 
 If you wish to have your own, customized substituents, ligands, and TS libraries, these can be saved in
  $HOME/AARON_libs/Subs
@@ -6,4 +6,4 @@ If you wish to have your own, customized substituents, ligands, and TS libraries
  $HOME/AARON_libs/TS_geoms
 AARON and AaronTools will search your custom libraries first before looking for structures in the built-in libraries.
 
-See [[Creating a New Substituent Type]], [[Creating a New Ligand Type]], and [[Building a TS Library]] for more information.
+See [[Creating a New Substituent Type]], [[Creating a New Ligand Type]], and [https://github.com/QChASM/Aaron/wiki/Building-a-TS-Library Building a TS Library] for more information.

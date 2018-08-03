@@ -1,7 +1,7 @@
 =Overview=
 This tutorial will walk you through setting up AaronTools.
 
-AaronTools is a collection of Perl modules for building, manipulating, and probing molecular structures, parsing Gaussian09 output files, and interacting with HPC queuing systems.
+AaronTools is a collection of Perl modules for building, manipulating, and probing molecular structures, parsing Gaussian09 and Gaussia16 output files, and interacting with HPC queuing systems.
 
 =Minimal requirements for AaronTools=
 #Perl (reasonably recent version)
@@ -11,7 +11,9 @@ AaronTools is a collection of Perl modules for building, manipulating, and probi
 (below, we assume you are using BASH or a related shell)
 
 ==Minimal Install==
-If you only wish to use AaronTools to build, manipulate, and probe molecular structures and to parse Gaussian09 output files, but not submit or monitor jobs, the minimal setup is as follows:
+If you only wish to use AaronTools to build, manipulate, and probe molecular structures and to parse Gaussian output files, but not submit or monitor jobs, the minimal setup is as follows:
+
+'''Note''': A full install of AaronTools is required for AARON ([https://github.com/QChASM/Aaron/wiki]).
 
 ===1. Create a directory where you will keep the main files for AaronTools===
  cd /home/group/wheeler
@@ -40,7 +42,7 @@ This will run X tests, which cover basic functionalities of AaronTools.  Ignore 
 
 ==Full Install==
 To enable AaronTools to submit and monitor Gaussian jobs on an HPC cluster, you will also need:
-#Gaussian09 (Gaussian16 support coming soon!)
+#Gaussian09 or Gaussian16
 #Moab/Torque (PBS), LSF, or Slurm queuing software
 
 '''Note''': A full install of AaronTools is required for AARON ([https://github.com/QChASM/Aaron/wiki]).
@@ -54,7 +56,7 @@ This tells AaronTools which queuing software your cluster uses.
 You need to create a file called template.job in $QCHASM/AaronTools that contains a generic job submission script for your HPC cluster.
 AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
-The easiest way to do this is to generate a job submission script for a typical Gaussian09 computation and then make the following replacements:
+The easiest way to do this is to generate a job submission script for a typical Gaussian09 or Gaussian16 computation and then make the following replacements:
 
 job name -> $jobname
 
@@ -72,7 +74,7 @@ For example
  $G09memory=$numprocs*1.5
  &formula&
 
-will determine the memory requested for the node ($memory, 2GB per core) and the memory allotted to Gaussian09 ($G09memory, 1.5GB per core, being careful to only run on an even number of cores!) based on $numprocs
+will determine the memory requested for the node ($memory, 2GB per core) and the memory allotted to Gaussian ($G09memory, 1.5GB per core, being careful to only run on an even number of cores!) based on $numprocs
 
 For example, suppose this was a normal job submission script for your cluster for an input file called water.com (using Moab/Torque in this case):
  #PBS -S /bin/bash
@@ -112,7 +114,7 @@ Your template.job file would look like this:
  . $g09root/g09/bsd/g09.profile
  cd $GAUSS_SCRDIR
  find $PBS_O_WORKDIR -maxdepth 1 -name "*.chk" -exec cp {} . \;
- g09 -m="$G09memoryGB" -p=$numprocs $PBS_O_WORKDIR/water.com $PBS_O_WORKDIR/water.log
+ g09 -m="$G09memoryGB" -p=$numprocs $PBS_O_WORKDIR/$jobname.com $PBS_O_WORKDIR/$jobname.log
  if [ -e *.chk ]; then
    for chkfile in *.chk; do
      cp $chkfile.chk $PBS_O_WORKDIR/.

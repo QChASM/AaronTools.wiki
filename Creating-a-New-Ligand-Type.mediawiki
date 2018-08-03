@@ -1,5 +1,5 @@
 =Overview=
-AaronTools has a limited number of ligands included in a built-in [[Ligand Library]].
+AaronTools has a limited number of ligands included in a built-in [http://catalysttrends.org/AaronTools/ Ligand Library].
 If you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
 
 =Adding Ligands to $HOME/AARON_libs/Ligands=
