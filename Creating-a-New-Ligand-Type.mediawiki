@@ -17,7 +17,7 @@ This will extract the ligand from file.xyz and add the properly formatted file t
  $HOME/Aaron_libs/Ligands/NAME.xyz
 
 Once you have added new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file or in map_ligand as you would with any of the built-in ligands:
- map_ligand catalyst.xyz -l NAME.xyz
+ map_ligand catalyst.xyz -l NAME
 
 '''Note''': Currently, AaronTools does not support ligands that contain metals (e.g. DPPF).
 
@@ -47,6 +47,6 @@ For example, the following XYZ specifies the DHPE ligand, where the phosphorous 
 
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
- $HOME/AARON_libs/Ligands
+ $HOME/Aaron_libs/Ligands
  $QCHASM/AaronTools/Ligands
 So, if you create a new ligand with the same name as one in the built-in AaronTools ligand library, your new ligand will be used rather than the built-in one.

@@ -12,7 +12,7 @@ To add a new Substituent:
 #Determine the ''target'' and ''avoid'' atom indices in your XYZ file.
 #Determine the number of conformers you want Aaron to consider and the rotation angle between each conformer.
 #Run 
- libadd_substituent file.xyz -t <target-index> -a <avoid-index> -c <num-confs> <rot-angle> -n sub-name
+ libadd_substituent file.xyz -t <target> -a <avoid> -c <num-confs> <rot-angle> -n <name>
 If the number of conformers or the rotation angle are not supplied, one conformer with zero degree rotation will be assumed.
 See the [[Creating-a-New-Substituent-Type#Format_for_Substituent_XYZ_Files|Format for Substituent XYZ Files]] section below if a change to the number of conformers or rotation angle is desired.
 
@@ -27,7 +27,7 @@ Now, our personal library contains <code>$HOME/Aaron_libs/Subs/phenyl.xyz</code>
 =Substituent Naming=
 Note that in this example, the phenyl group is already a built-in substituent.
 Aaron will first search for named substituents in your personal library before searching in the built-in library:
- $HOME/AARON_libs/Subs
+ $HOME/Aaron_libs/Subs
  $QCHASM/AaronTools/Subs
 Thus, substituents built using this method will be used instead of built-in ones of the same name.
 

@@ -10,10 +10,10 @@ The following will save the geometry from <code>output.log</code> into the ''xyz
  grab_coords output.log -o geometry.xyz
 
 To prevent unintentional overwrite, if a file already exists, the user will be presented an interactive prompt asking permission to overwrite and giving the option of providing a new name. 
-The use of the ''-of'' flag, instead of the ''-o'' flag, will force overwrite. 
+The use of the ''-f'' flag, in addition to the ''-o'' option, will force overwrite. 
 This may be useful for scripting purposes in which the interactive prompt is undesirable.
-For example, the following will silently overwrite the <code>geometry.xyx</code> file we created in the previous example:
- grab_coords output2.log -of geometry.xyz
+For example, the following will silently overwrite the <code>geometry.xyz</code> file we created in the previous example:
+ grab_coords output2.log -o geometry.xyz -f
 
 Finally, the omission of a save file will simply print the geometry to <code>STDOUT</code> of the terminal:
  grab_coords output.log
@@ -86,7 +86,7 @@ For example, suppose the following structure, which is a TS for a Rh-catalyzed h
 [[https://github.com/QChASM/Aaron/raw/master/images/ts1.png]]
 
 The following will replace ZDMP with (R,R)-Me-BPE:
- map_ligand ts1.xyz –l RR-Me-BPE > ts2.xyz
+ map_ligand ts1.xyz –l RR-Me-BPE -o ts2.xyz
 
 This will write the coordinates for the following structure as ts2.xyz:
 
@@ -96,11 +96,69 @@ This will write the coordinates for the following structure as ts2.xyz:
 Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace hydrogens or substituents with substituents found in the [http://catalysttrends.org/AaronTools/substituents.php Substituent Library].  If these substitutions occur on the ligand, you can either specify the atom number of the first atom of the substituent (the atom connected to the rest of the ligand) or by name.
 
 For instance, starting with ts2.xyz from above, you can replace all methyl groups on the ligand with Ph, replace the CN group starting with atom 5 by COOCH3, and replace hydrogens 7 and 8 with methyl groups:
- cat_substitute ts2.xyz –l Me=Ph -s 7,8=Me 5=COOCH3 > ts3.xyz
+ cat_substitute ts2.xyz –l Me=Ph -s 7,8=Me 5=COOCH3 -o ts3.xyz
 This will result in the following structure being written to ts3.xyz
 
 [[https://github.com/QChASM/Aaron/raw/master/images/ts3.png]]
 
 ==Generating a library of substituted structures from a previously computed structure==
+The command line script ''cat_screen'' can be used to systematically substitute a structure with various combinations of substituents.
+The general form of the command is as follows:
+ cat_screen cat.xyz -l <key=value ...> -s <key=value ...> -w dir/path
+
+The space-separated list of ''key=value'' pairs after the ''-l'' and/or ''-s'' flags will specify how to substitute the ligand and/or substrate, respectively.
+The ''key'' takes the form of atom indicies indicating where the atom or original substituent to replace begins, and the ''value'' takes the form of a comma-separated list of desired substituents.
+A comma-separated list of atom indices for the ''key'' is also allowed, and is useful for symmetric substitutions.
+
+The ''-w'' flag specifies the path to the directory where the generated ''xyz'' files should be saved.
+Ommission of this flag will simply save the files to the current working directory.
+
+'''Example 1: Substitution with one target'''
+ cat_screen cat.xyz -l 38=Me,iPr,tBu -w l-38
+This will produce three files, replacing the ligand atom or substituent found at index 38 with a methyl group, an isopropyl group, or a t-butyl group.
+These file will be saved in the ''l-38'' directory, creating it if necessary.
+
+'''Example 2: Combinations on multiple targets'''
+ cat_screen cat.xyz -l 38=Me,iPr 51=H,OH
+This will produce four total files, saving them to the current directory.
+# 38=Me and 51=H
+# 38=Me and 51=OH 
+# 38=iPr and 51=H
+# 38=iPr and 51=OH.
+<code>cat_screen</code> can accept single/multiple ligand substitutions, single/multiple substrate substitutions, or a combination of these.
+
+'''Example 3: Symmetric substitution targets'''
+ cat_screen cat.xyz -l 38,51=Me,iPr,tBu
+This will produce three total files, saving them to the current directory:
+# 38=Me and 51=Me
+# 38=iPr and 51=iPr
+# 38=tBu and 51=tBu
 
 ==Aligning two structures based on the RMSD==
+The <code>rmsd_align</code> script is used to align a ''target structure'' to a ''reference structure'', minimizing the RMSD between the two.
+The new geometry produced will be printed to <code>STDOUT</code> in ''xyz'' format, or saved to a file if specified with the ''-o'' flag.
+The RMSD calculated for the alignment will be shown in the ''xyz'' comment line.
+
+To simply align ''target.xyz'' to ''reference.xyz'':
+ rmsd_align reference.xyz target.xyz
+
+To align, but exclude hydrogen atoms in the RMSD, and silently overwrite the current ''target.xyz'' file:
+ rmsd_align reference.xyz target.xyz -ha -o target.xyz -f
+Remember one can omit the ''-f'' flag to use the interactive prompt to handle file overwrites, if desired.
+
+To align the last 30 atoms of the target to the reference:
+ rmsd_align reference.xyz target.xyz -t 18-48
+
+To align certain atoms of the target to certain atoms of the reference:
+ rmsd_align reference.xyz target.xyz -r 15-30,35-40 -t 20-45,5-1
+This will match atoms 15-30 (inclusive) of the reference to atoms 20-45 of the target and atoms 35-40 of the reference to atoms 5, 4, 3, 2, and 1 of the target.
+
+It als is possible to request that the atoms be re-ordered when calculating the RMSD by using the ''-c'' flag (for ''change-order''). 
+This is useful when the atom ordering from one structure to another is not conserved, or the target structure is larger than the reference structure and the additional atoms were added at the beginning of the file.
+However, this can be quite slow for large systems.
+In those cases, re-ordering the atoms manually or using the ''-t'' and ''-r'' flags will be much more efficient.
+To request an attempt to reorder the atoms during RMSD calculation:
+ rmsd_align reference.xyz target.xyz -c
+This will NOT affect the atom order in the resulting file.
+Additionally, this can be requested along with the ''-t'' or ''-r'' or ''-ha'' flags, if desired.
+
