@@ -50,6 +50,11 @@ Additionally, the ''--minimize'' or ''-m'' flag will indicate that the new subst
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/no-m.png|width=300px|No -m flag]]
 [[https://github.com/QChASM/Aaron/blob/master/images/substitute_tutorial/with-m.png|width=300px|Using -m flag]]
 
+In addition to the <code>substitute</code> script, we also provide the <code>cat_substitute</code> script.
+This is more powerful, allowing for named substituents (instead of using the ''target atom'' numbering) to be replaced.
+However, it is built for cataysis systems the atoms in the ''xyz'' file must be in the appropriate order.
+See ''Adding substituents to a catalysis object'' below.
+
 ==Mapping a new ligand onto a previously computed structure==
 Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace the ligand with any ligand in the [[Ligand Library]].
 
