@@ -149,17 +149,17 @@ To align, but exclude hydrogen atoms in the RMSD, and silently overwrite the cur
 Remember one can omit the ''-f'' flag to use the interactive prompt to handle possible file overwrites, if desired.
 
 To align the last 30 atoms of the target to the reference:
- rmsd_align reference.xyz target.xyz -t 18-48
+ rmsd_align reference.xyz target.xyz -t 18-47
 
 To align certain atoms of the target to certain atoms of the reference:
  rmsd_align reference.xyz target.xyz -r 15-30,36-40 -t 20-45,5-1
 This will match atoms 15-30 (inclusive, 1-indexed) of the reference to atoms 20-45 of the target and atoms 36-40 of the reference to atoms 5, 4, 3, 2, and 1 of the target.
 
 It is possible to request that the atoms be re-ordered when calculating the RMSD by using the ''-c'' flag (for ''change-order''). 
-This is useful when the atom ordering from one structure to another is not conserved, or the target structure is larger than the reference structure and the additional atoms were added at the beginning of the file.
+This is useful when the atom ordering from one structure to another is not conserved, or the target structure is larger than the reference structure and the additional atoms were added in a way that makes them cumbersome to explicitly specify.
 However, this can be quite slow for large systems.
 In those cases, re-ordering the atoms manually or using the ''-t'' and ''-r'' flags will be much more efficient.
-To request an attempt to reorder the atoms during RMSD calculation:
+To specify that atoms should be reordered for the RMSD calculation:
  rmsd_align reference.xyz target.xyz -c
 This will NOT affect the atom order in the resulting file.
 Additionally, this can be requested along with the ''-t'' or ''-r'' or ''-ha'' flags, if desired.
