@@ -11,7 +11,7 @@ AaronTools is a collection of Perl modules for building, manipulating, and probi
 (below, we assume you are using BASH or a related shell)
 
 ==Minimal Install==
-If you only wish to use AaronTools to build, manipulate, and probe molecular structures and to parse Gaussian output files, but not submit or monitor jobs, the minimal setup is as follows:
+If you only wish to use AaronTools to build, manipulate, and probe molecular structures and to parse Gaussian output files, but '''not submit or monitor jobs''', the minimal setup is as follows:
 
 '''Note''': A full install of AaronTools is required for AARON ([https://github.com/QChASM/Aaron/wiki]).
 
