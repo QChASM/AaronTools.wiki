@@ -66,10 +66,10 @@ This tells AaronTools which queuing software your cluster uses.
  echo 'export QUEUE_TYPE=PBS' >> ~/.bashrc
 
 ===8. Create template.job===
-You need to create a file called template.job in $QCHASM/AaronTools that contains a generic job submission script for your HPC cluster.
+You need to create a file called '''template.job''' in $QCHASM/AaronTools that contains a generic job submission script for your HPC cluster.
 AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
-The easiest way to do this is to generate a job submission script for a typical Gaussian09 or Gaussian16 computation and then make the following replacements:
+The easiest way to do this is to generate a job submission script for a typical Gaussian09 or Gaussian16 computation, save it as '''template.job''', and then make the following replacements:
 
 job name -> $jobname
 
