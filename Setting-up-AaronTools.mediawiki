@@ -49,7 +49,6 @@ More detail regarding test failure can be seen by changing into the directory of
  $ cd environment_setup
  $ ./environment_setup.t
 
-
 ===6. Add AaronTools to your PATH===
  echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
 
@@ -141,6 +140,8 @@ Your template.job file would look like this:
  &formula&
 
 ===9. Run Full Tests===
+'''Note''': For the full install, AaronTools will need to be able to submit jobs to the queue. As such, you should run these tests on the '''head/login node''' or any node that will allow job submissions.
+
 To make sure everything is set up correctly and all required software is in place, run the full set of tests
  cd $QCHASM/AaronTools/tests
  ./test_full_install
