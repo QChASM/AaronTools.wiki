@@ -35,7 +35,10 @@ This points to the directory where Math::Vector::Real and Math::MatrixReal are i
  cd $QCHASM
  git clone https://github.com/QChASM/AaronTools.git
 
-===5. Run Simple Tests===
+===5. Add AaronTools to your PATH===
+ echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
+
+===6. Run Simple Tests===
 To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
  cd $QCHASM/AaronTools/tests
  ./test_simple_install.t
@@ -48,9 +51,6 @@ More detail regarding test failure can be seen by changing into the directory of
  ...
  $ cd environment_setup
  $ ./environment_setup.t
-
-===6. Add AaronTools to your PATH===
- echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
 
 ==Full Install==
 To enable AaronTools to submit and monitor Gaussian jobs on an HPC cluster, you will also need:
