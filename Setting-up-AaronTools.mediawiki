@@ -23,7 +23,7 @@ The preferred way to set up AaronTools is to have one central copy in a location
 If individuals wish to add their own custom ligands, TS libraries, etc., these are kept in $HOME/Aaron_libs
 
 ===2. Define an environmental variable QCHASM===
-This will point to the directory you just created
+This will point to the directory you just created.  Add this variable to your .bashrc (or .bash_profile):
  echo 'export QCHASM=/home/group/wheeler/QChASM' >> ~/.bashrc
 
 ===3. Define an environmental variable PERL_LIB===
