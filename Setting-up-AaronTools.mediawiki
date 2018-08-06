@@ -37,7 +37,7 @@ This points to the directory where Math::Vector::Real and Math::MatrixReal are i
 
 ===5. Run Simple Tests===
 To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
- cd $QCHASM/AaronTools/tests
+ cd $QCHASM/AaronTools/test
  ./test_simple_install.t
 This will run 6 test sets, which cover basic functionalities of AaronTools.  Ignore any warnings unless there is an indication of a failed test. 
 
@@ -145,7 +145,7 @@ Your template.job file would look like this:
 '''Note''': For the full install, AaronTools will need to be able to submit jobs to the queue. As such, you should run these tests on the '''head/login node''' or any node that will allow job submissions.
 
 To make sure everything is set up correctly and all required software is in place, run the full set of tests
- cd $QCHASM/AaronTools/tests
+ cd $QCHASM/AaronTools/test
  ./test_full_install
 This will run 8 tests, which cover basic functionalities of AaronTools.  Ignore any warnings unless there is an indication of a failed test. 
 
