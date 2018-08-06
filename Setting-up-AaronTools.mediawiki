@@ -71,15 +71,13 @@ AaronTools will use this generic job script to construct submission scripts for 
 
 The easiest way to do this is to generate a job submission script for a typical Gaussian09 or Gaussian16 computation, save it as '''template.job''', and then make the following replacements:
 
+<pre>
 job name -> $jobname
-
 wall time (in hours) -> $walltime
-
 number of cores -> $numprocs
-
 total memory for job -> $memory
-
 total memory for gaussian -> $G09memory
+</pre>
 
 '''Note''': AaronTools will not specify the number of cores or memory in the G09 input file, so the job submission script (template.job) must take care of this when it calls g09 via -p=XXX and -m=XXX or by creating a Default.Route file.  See the example below for the former, which we find to be preferable. 
 
