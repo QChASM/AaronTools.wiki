@@ -77,6 +77,10 @@ wall time (in hours) -> $walltime
 
 number of cores -> $numprocs
 
+total memory for job -> $memory
+
+total memory for gaussian -> $G09memory
+
 '''Note''': AaronTools will not specify the number of cores or memory in the G09 input file, so the job submission script (template.job) must take care of this when it calls g09 via -p=XXX and -m=XXX or by creating a Default.Route file.  See the example below for the former, which we find to be preferable. 
 
 For job parameters that depend on the number of processors (e.g. memory), you need to define a &forumula& section at the bottom of template.job to calculate these:
