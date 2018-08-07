@@ -376,7 +376,7 @@ Default unit is degrees, but radians can be requested using the <code>--radians<
 </pre>
 
 ==grab_thermo==
-Grabs the thermochemistry data from a Gaussian output file.
+Grabs the thermochemistry data from a Gaussian output file and also computes Grimme's Quasi-RRHO free energy.
 Multiple output files may be specified.
 The default is to print to STDOUT, but by using the <code>--output</code> flag, a ''csv'' formatted file will be produced instead.
 
