@@ -89,7 +89,7 @@ The target list should be comma-separated atom-indices or ranges (eg: 1,2,9-11).
 
 <pre>
 Usage:
-    genshift [options] -v (x y z | a) file
+    genshift [options] -v (x y z | a | a1 a2) file
 
 Options:
     -v (x y z | a | a1 a2), --vector (x y z | a | a1 a2)
