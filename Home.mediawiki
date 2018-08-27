@@ -1,7 +1,5 @@
 AaronTools provides a collection of tools for automating routine tasks encountered when running quantum chemistry computations.
 
-'''Note''': We are still fixing some bugs and working on the documentation, so we ask that people delay downloading Aaron and AaronTools until we have finalized this work.  Hopefully this will occur by mid-August.
-
 These tools can be used either directly within a Perl script using AaronTools objects, or via a series of command-line scripts.
 
 The Tutorials below will walk you through setting up AaronTools as well as using the command-line scripts to automate routine tasks.
