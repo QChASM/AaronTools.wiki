@@ -15,7 +15,7 @@ Future tutorials will focus on programming with AaronTools.
 If you need help or have questions/comments about AaronTools, please contact us at catalysttrends@uga.edu
 
 =Limitations=
-AaronTools has a number of utilities for parsing Gaussian09 and Gaussian16 log files.
+AaronTools has a number of utilities for parsing Gaussian09 and Gaussian16 output files.
 '''However''', it can currently only handle DFT calculations using Cartesian coordinate input.
 This will soon change.
 
