@@ -51,15 +51,16 @@ H      5.296754      0.294017     -0.141870
 </pre>
 
 =Building up from Other Substituents=
-Substituents in the library can also be chained together to produce a new substituent. Unlike <code>libadd_substituent</code>, these substituents are not saved anywhere. They are created every time you need them in Aaron or AaronTools. As an example using substitute to attach 4-methoxybenzyl to a methane molecule: 
-<code>substitute methane.xyz -s 1=1-{4-OMe-Ph}Me</code>
+Substituents in the library can also be chained together to produce a new substituent. Unlike <code>libadd_substituent</code>, these substituents are not saved anywhere. They are created every time you need them in Aaron or AaronTools. As an example, you could use <code>substitute</code> to attach 4-methoxybenzyl to a methane molecule: 
+
+ substitute methane.xyz -s 1=1-{4-OMe-Ph}Me 
+
 AaronTools will attach the <code>OMe</code> substituent to the 'para' position of the <code>Ph</code> substituent. It will then attach the entire thing to the <code>Me</code> substituent. Finally, <code>substitute</code> will attach this to <code>methane.xyz</code>. 
 
-If used with Aaron, or something else that will create multiple conformers, each bond between each of these substituents is marked as flexible. This means that conformers will be generated with just the <code>OMe</code> or <code>Ph</code> in different orientations, as well as any combination of these. Rotamers for the entire substituent will also be created. The number of rotamers depends on the symmetry of the new substituent compared to the symmetry of the "foundation" of the substituent (the foundation being <code>Ph</code> for just the <code>4-OMe-Ph</code> part and <code>Me</code> for the whole <code>1-{4-OMe-Ph}Me</code>). A total of 12 conformers are possible with 4-methoxybenzyl (3 rotations for the whole substituent, 2 phenyl rotations, and 2 methoxy rotations). It is currently not possible to specify this many conformers in the coordinate file for a substituent, so built substituents may be advantageous for screening more flexible groups. 
+Each bond between these substituents is marked as flexible. This means that if built substituents are used with Aaron, it will create many conformers. For our 4-methoxybenzyl, conformers will be generated with just the <code>OMe</code> or <code>Ph</code> in different orientations, as well as any combination of these. Rotamers for the entire substituent will also be created. The number of rotamers depends on the symmetry of the new substituent compared to the symmetry of the "foundation" of the substituent (the foundation being <code>Ph</code> for just the <code>4-OMe-Ph</code> part and <code>Me</code> for the whole <code>1-{4-OMe-Ph}Me</code>). A total of 12 conformers are possible with 4-methoxybenzyl (3 rotations for the whole substituent, 2 phenyl rotations, and 2 methoxy rotations). Aaron is currently not process this many conformers so many bonds in a coordinate file for a substituent, so built substituents may be advantageous for screening more flexible groups. 
 
-Several common substituent names are recognized by AaronTools. A list is included below. Note - the proper number of conformers might not be scanned if you build substituents from these (e.g. 2-Me-Bn will not have all conformers 1-{2-Me-Ph}Me would, even though the generated structure is the same). There are cases where they will produce all possible conformers, but it is not recommended unless you know what you are doing. The string that would generate this substituent is also given, as well as the number of conformers for this substituent. 
+Several common substituent names are recognized by AaronTools. A list is included below. Note - the proper number of conformers might not be scanned if you build substituents from these (e.g. 2-Me-Bn will not have all conformers 1-{2-Me-Ph}Me would, even though the generated structure is the same). There are cases where they will produce all possible conformers, but it is not recommended unless you know what you are doing. The string that would generate this substituent is also given, as well as the total number of conformers for this substituent. 
 {| class="wikitable"
-|+Substituent Abbreviations 
 |-
 |'''abbreviation'''
 |'''name'''
