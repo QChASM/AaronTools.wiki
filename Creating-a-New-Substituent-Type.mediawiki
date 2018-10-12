@@ -84,7 +84,7 @@ Several common substituent names are recognized by AaronTools. A list is include
 |-
 |EtF5
 |pentafluoroethyl
-|11222-F-Et
+|1-CF3-11-F-Me
 |6
 |-
 |sBu
