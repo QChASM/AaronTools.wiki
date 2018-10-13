@@ -100,7 +100,7 @@ Several common substituent names are recognized by AaronTools. A list is include
 |nBu
 |n-butyl
 |1-{1-Et-Me}Me
-|18
+|27
 |-
 |Pr
 |propyl
