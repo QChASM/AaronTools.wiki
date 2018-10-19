@@ -55,11 +55,11 @@ Substituents in the library can also be chained together to produce a new substi
 
  substitute methane.xyz -s 1=1-{4-OMe-Ph}Me 
 
-AaronTools will attach the <code>OMe</code> substituent to the 'para' position of the <code>Ph</code> substituent. It will then attach the entire thing to the <code>Me</code> substituent. Finally, <code>substitute</code> will attach this to <code>methane.xyz</code>. 
+AaronTools will attach the <code>OMe</code> substituent to the "4" position of the <code>Ph</code> substituent. It will then attach the entire thing to the <code>Me</code> substituent. Finally, <code>substitute</code> will attach this to <code>methane.xyz</code>. 
 
-Each bond between these substituents is marked as flexible. This means that if built substituents are used with Aaron, it will create many conformers. For our 4-methoxybenzyl, conformers will be generated with just the <code>OMe</code> or <code>Ph</code> in different orientations, as well as any combination of these. Rotamers for the entire substituent will also be created. The number of rotamers depends on the symmetry of the new substituent compared to the symmetry of the "foundation" of the substituent (the foundation being <code>Ph</code> for just the <code>4-OMe-Ph</code> part and <code>Me</code> for the whole <code>1-{4-OMe-Ph}Me</code>). A total of 12 conformers are possible with 4-methoxybenzyl (3 rotations for the whole substituent, 2 phenyl rotations, and 2 methoxy rotations). Aaron is currently not process this many conformers so many bonds in a coordinate file for a substituent, so built substituents may be advantageous for screening more flexible groups. 
+Each bond between these substituents is marked as flexible. This means that if built substituents are used with Aaron, it will create many conformers with only parts of the substituent rotated. For our 4-methoxybenzyl, conformers will be generated with just the methoxy or ''p''-methoxyphenyl in different orientations. Rotamers for the entire substituent will also be created. The number of rotamers depends on the symmetry of the new substituent compared to the symmetry of the "foundation" of the substituent (the foundation being <code>Ph</code> for just the <code>4-OMe-Ph</code> part and <code>Me</code> for the whole <code>1-{4-OMe-Ph}Me</code>). A total of 12 conformers are possible with 4-methoxybenzyl: 3 rotations for the whole substituent, 2 ''p''-methoxyphenyl rotations, and 2 methoxy rotations. AaronTools is currently not able to process this many conformers or rotatable bonds in the coordinate file for a substituent, so built substituents may be advantageous for screening more flexible groups. 
 
-Several common substituent names are recognized by AaronTools. A list is included below. Note - the proper number of conformers might not be scanned if you build substituents from these (e.g. 2-Me-Bn will not have all conformers 1-{2-Me-Ph}Me would, even though the generated structure is the same). There are cases where they will produce all possible conformers, but it is not recommended unless you know what you are doing. The string that would generate this substituent is also given, as well as the total number of conformers for this substituent. 
+Several common substituent abbreviations are recognized by AaronTools. A list is included below. Note - the proper number of conformers might not be scanned if you build substituents from these (e.g. <code>2-Me-Bn</code> will not have all conformers <code>1-{2-Me-Ph}Me</code> would, even though the generated structure is the same). There are cases where building on already built substituents will produce all possible conformers, but don't assume you'll get them all. The string that would generate this substituent is also given, as well as the total number of conformers for this substituent. 
 {| class="wikitable"
 |-
 |'''abbreviation'''
@@ -112,66 +112,80 @@ Several common substituent names are recognized by AaronTools. A list is include
 |2-tBu-COOH
 |4
 |-
-|Cbz
+|CBz
 |carboxybenzyl
 |1-Bn-COOH
 |12
 |-
+|MOM
+|methoxymethyl
+|1-OMe-Me
+|6
+|-
 |PMB
-|p-methoxybenzyl ether
-|1-{4-OMe-Bn}OH
+|4-methoxybenzyl
+|4-OMe-Bn
+|12
+|-
+|Troc
+|2,2,2-tricloroethyl carbonate
+|1-{2-{1-{111-Cl-Me}Me}COOH}OH
 |24
 |-
 |BOM
-|benzylmethyl acetal
-|2-{1-Bn-OH}OMe
-|24
-|-
-|MOM
-|methoxymethyl acetal
-|2-OMe-OMe
-|4
+|benzyloxymethyl acetal
+|1-{1-{1-Bn-OH}Me}OH
+|72
 |-
 |TBDPS
-|t-butyldiphenylsilyl
+|t-butyldiphenylsilyl ether
 |1-{1-tBu-11-Ph-SiH3}OH
 |48
 |-
 |TBS
-|t-butyldimethylsilyl
+|t-butyldimethylsilyl ether
 |1-{1-tBu-11-Me-SiH3}OH
 |12
 |-
 |TIPS
-|triisopropylsilyl
+|triisopropylsilyl ether
 |1-{111-iPr-SiH3}OH
 |108
 |-
 |TES
-|triethylsilyl
+|triethylsilyl ether
 |1-{111-Et-SiH3}OH
 |108
 |}
-As there are many possibilities for built substituents, a few instructive examples are listed below.
+As there are many possibilities for built substituents, a few additional instructive examples are listed below.
 {| class="wikitable"
 |-
-|2-Me-Ph
+|'''name'''
+|'''string'''
+|-
 |o-tolyl 
+|2-Me-Ph
 |-
-|1-Ph-Me
-|benzyl 
+|trimethyl silyl
+|111-Me-SiH3
 |-
-|1-{1-{4-OMe-Ph}Me}OH
 |4-methoxybenzyl ether
+|1-{1-{4-OMe-Ph}Me}OH
 |-
-|2-{4-CF3-Ph}-2-{4-NO2-Ph}Et
-|2-(4-trifluoromethylphenyl)-2-(4-nitrophenyl)ethyl
+|4-methoxybenzyl ether
+|1-{1-{4-OMe-Ph}-Me}-OH
 |-
+|2-(4-trifluoromethylphenyl)-2-(4-methylphenyl)ethyl
+|2-{4-CF3-Ph}-2-{4-Me-Ph}Et
+|-
+|the other stereoisomer of the previous substituent
+|2-{4-Me-Ph}-2-{4-CF3-Ph}Et
+|-
+|3,5-bis(trifluoromethyl)phenyl
 |35-CF3-Ph
-|3,5-bis(trifluoromethyl)phenyl
 |-
-|3-5-CF3-Ph
 |3,5-bis(trifluoromethyl)phenyl
+|3-5-CF3-Ph
 |}
 
-The positions on the substituent is determined by how many bonds a particular atom is from where the substituent is attached to the molecule. Hydrogen atoms and non-hydrogen atoms without a bond to hydrogen are not counted. In the case of branching, the path with the shortest bond at the point of branching is considered first, followed by the next chain. While this may not produce the proper enumeration of atoms, it does assign each atom a unique number. 
+The positions on the substituent is determined by how many bonds a particular atom is from where the substituent attaches to the molecule. Hydrogen atoms and non-hydrogen atoms without a bond to hydrogen are not counted, with the exception of the atom attaches to the molecule (''e.g.'' atom 1 on <code>tBu</code> is a quaternary carbon, but atom 2 on <code>Bn</code> is the ''ortho'' carbon and not the ''ipso'' carbon). In the case of branching, the path with the shortest bond at the point of branching is considered first, followed by the next chain. While this may not produce the proper enumeration of atoms, it does assign each modifiable position a unique number. 
