@@ -220,6 +220,34 @@ Options:
         Print this help message and exit
 </pre>
 
+== make_conf ==
+
+Used to apply rotations to specified substituents to generate the initial structure for different conformers. This applies AaronTools' rules for creating conformers. The specified substituents must be in the AaronTools substituent library or be buildable from known substituents (info on buildable substituents can be found on the [[Creating a New Substituent Type]] page). This does not assume the substituent atoms are ordered the same as the corresponding substituent from our library. 
+
+<pre>
+Usage:
+    make_conf [options] -c n[,m,l,...] -s atom1=sub1 [atom2=sub2 ...] file
+
+Options:
+    -a, --available
+        List available substituent names and exit
+
+    -s atom=sub, --sub atom=sub
+        Location of substituent (1-indexed) and requested substituent using
+        key=value notation.
+
+    -c, --conformer
+        Apply substituent rotations to generate the nth conformer of the
+        input molecule
+
+    -w [directory], --write [directory]
+        Saves files instead of print to STDOUT. Will be saved to
+        <directory>, if provided (defauls to current working directory).
+
+    -h, --help
+        Print this help message and exit
+</pre>
+
 = Substitutions =
 == substitute ==
 Used to change substituents. 
