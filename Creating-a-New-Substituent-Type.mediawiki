@@ -51,13 +51,13 @@ H      5.296754      0.294017     -0.141870
 </pre>
 
 =Building up from Other Substituents=
-Substituents in the library can also be chained together to produce a new substituent. Unlike <code>libadd_substituent</code>, these substituents are not saved anywhere. They are created every time you need them in Aaron or AaronTools. As an example, you could use <code>substitute</code> to attach 4-methoxybenzyl to a methane molecule: 
+Substituents in the library can also be chained together to produce a new substituent. Unlike <code>libadd_substituent</code>, these substituents are not saved anywhere. They are created every time you need them in Aaron or AaronTools. As an example, you could use <code>substitute</code> to attach 3,4-dimethoxybenzyl to a methane molecule: 
 
  substitute methane.xyz -s 1=1-{34-OMe-Ph}Me -o out.xyz
 
 [[https://github.com/QChASM/Aaron/blob/master/images/methane-1-{34-OMe-Ph}Me.png]]
 
-AaronTools will attach the <code>OMe</code> substituent to the 3 and  4 positions of the <code>Ph</code> substituent. It will then attach the entire thing to the <code>Me</code> substituent. Finally, <code>substitute</code> will attach this to <code>methane.xyz</code>. 
+AaronTools will attach the <code>OMe</code> substituent to the 3 and 4 positions of the <code>Ph</code> substituent. It will then attach the entire thing to the <code>Me</code> substituent. Finally, <code>substitute</code> will attach this to <code>methane.xyz</code>. 
 
 The positions on the substituent are determined by how many bonds a particular atom is from where the substituent attaches to the molecule. Hydrogen atoms and non-hydrogen atoms without a bond to hydrogen are not counted, with the exception of the atom attached to the molecule (''e.g.'' atom 1 on <code>tBu</code> is a quaternary carbon, but atom 2 on <code>Bn</code> is the ''ortho'' carbon and not the ''ipso'' carbon of the ring). In the case of branching, the path with the shortest bond at the point of branching is considered first, followed by the next chain. While this may not produce the proper enumeration of atoms, it does assign each modifiable position a unique number. Example atom numberings for different substituent foundations are shown below. 
 
@@ -75,6 +75,12 @@ The number of rotamers depends on the symmetry of the new substituent compared t
 
 <pre>make_conf out.xyz -s 1=1-{34-OMe-Ph}Me | grep -c Cf
 48</pre>
+
+You can also use a more explicit notation when building substituents. This may be useful when your substituent has R/S enantiomers (''e.g. sec''-butyl) or if you want to replace something that is not a hydrogen atom. As an example of this notation, here's how you'd use <code>substitute</code> to attach 3,4-dimethoxybenzyl to methane, where 3,4-dimethoxybenzyl is built from other substituents:
+
+<pre>substitute methane.xyz -s 1="foundation=Me positions=4 decorations={{foundation=Ph positions=8,9 decorations={{OMe},{OMe}}}}"</pre>
+
+<code>foundation</code> specifies the substituent to which '<code>decorations</code>' are added, and <code>positions</code> specifies where the respective decorations should be placed. One important difference between this more explicit notation and the more natural notation described above is the position numbering. Instead of looking for H atoms on the 3<sup>rd</sup> and 4<sup>th</sup> heavy atom on <code>Ph</code>, the exact positions of these H's were specified (''i.e.'' the 8<sup>th</sup> and 9<sup>th</sup> atoms in our <code>Ph.xyz</code> are the ''meta'' and ''para'' H's). 
 
 Several common substituent abbreviations are recognized by AaronTools. A list is included below. The string that would generate this substituent is also given, as well as the total number of conformers for this substituent. '''Note - the proper number of conformers might not be scanned if you build substituents off of these''' (''e.g.'' <code>2-Me-Bn</code> will not have all conformers <code>1-{2-Me-Ph}Me</code> would, even though the generated structure is the same). There are cases where building on already built substituents will produce all the expected conformers, but this can only happen if symmetry is maintained (''e.g.'' <code>4-Me-Bn</code>). 
 {| class="wikitable"
@@ -103,11 +109,6 @@ Several common substituent abbreviations are recognized by AaronTools. A list is
 |pentafluoroethyl
 |1-CF3-11-F-Me
 |6
-|-
-|sBu
-|sec-butyl
-|1-Et-Et
-|9
 |-
 |iBu
 |iso-butyl
