@@ -51,6 +51,7 @@ H      5.296754      0.294017     -0.141870
 </pre>
 
 =Building up from Other Substituents=
+==Simple Syntax==
 Substituents in the library can also be chained together to produce a new substituent. Unlike <code>libadd_substituent</code>, these substituents are not saved anywhere. They are created every time you need them in Aaron or AaronTools. As an example, you could use <code>substitute</code> to attach 3,4-dimethoxybenzyl to a methane molecule: 
 
  substitute methane.xyz -s 1=1-{34-OMe-Ph}Me -o out.xyz
@@ -77,12 +78,6 @@ The number of rotamers depends on the symmetry of the new substituent compared t
 
 <pre>make_conf out.xyz -s 1=1-{34-OMe-Ph}Me | grep -c Cf
 48</pre>
-
-You can also use a more explicit notation when building substituents. This may be useful when your substituent has R/S enantiomers (''e.g. sec''-butyl) or if you want to replace something that is not a hydrogen atom. As an example of this notation, here's how you'd use <code>substitute</code> to attach 3,4-dimethoxybenzyl to methane, where 3,4-dimethoxybenzyl is built from other substituents:
-
-<pre>substitute methane.xyz -s 1="foundation=Me positions=4 decorations={{foundation=Ph positions=8,9 decorations={{OMe},{OMe}}}}"</pre>
-
-<code>foundation</code> specifies the substituent to which '<code>decorations</code>' are added, and <code>positions</code> specifies where the respective decorations should be placed. One important difference between this more explicit notation and the more natural notation described above is the position numbering. Instead of looking for H atoms on the 3<sup>rd</sup> and 4<sup>th</sup> heavy atom on <code>Ph</code>, the exact positions of these H's were specified (''i.e.'' the 8<sup>th</sup> and 9<sup>th</sup> atoms in our <code>Ph.xyz</code> are the ''meta'' and ''para'' H's). 
 
 Several common substituent abbreviations are recognized by AaronTools. A list is included below. The string that would generate this substituent is also given, as well as the total number of conformers for this substituent. '''Note - the proper number of conformers might not be scanned if you build substituents off of these''' (''e.g.'' <code>2-Me-Bn</code> will not have all conformers <code>1-{2-Me-Ph}Me</code> would, even though the generated structure is the same). There are cases where building on already built substituents will produce all the expected conformers, but this can only happen if symmetry is maintained (''e.g.'' <code>4-Me-Bn</code>). 
 {| class="wikitable"
@@ -207,3 +202,14 @@ As there are many possibilities for built substituents, a few additional instruc
 |3,5-bis(trifluoromethyl)phenyl
 |3-5-CF3-Ph
 |}
+
+==Detailed Syntax==
+You can also use a more explicit notation when building substituents. This may be useful when your substituent has R/S enantiomers (''e.g. sec''-butyl) or if you want to replace something that is not a hydrogen atom. As an example of this notation, here's how you'd use <code>substitute</code> to attach 3,4-dimethoxybenzyl to methane, where 3,4-dimethoxybenzyl is built from other substituents:
+
+<pre>substitute methane.xyz -s 1="foundation=Me positions=4 decorations={{foundation=Ph positions=8,9 decorations={{OMe},{OMe}}}}"</pre>
+
+<code>foundation</code> specifies the substituent to which '<code>decorations</code>' are added, and <code>positions</code> specifies where the respective decorations should be placed. One important difference between this more explicit notation and the more natural notation described above is the position numbering. Instead of looking for H atoms on the 3<sup>rd</sup> and 4<sup>th</sup> heavy atom on <code>Ph</code>, the exact positions of these H's were specified The 8<sup>th</sup> and 9<sup>th</sup> atoms in our <code>Ph.xyz</code> are the ''meta'' and ''para'' H's, as shown below. 
+
+[[https://github.com/QChASM/Aaron/blob/master/images/Ph_full_numbering.png|height=360px]]
+
+When using this syntax, the <code>decorations</code> section must be enclosed in curly braces. Each individual decoration must also be enclosed in its own set of curly braces. 
