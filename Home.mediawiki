@@ -33,7 +33,7 @@ Information on the structures in these libraries can be found below.
 Additionally, custom ligands and substituents can be added to a personal library.
 See [[Creating a New Ligand Type]] and [[Creating a New Substituent Type]].
 
-* [http://qchasm.org/AaronTools/chiral_ligands.php Chiral Ligands]
-* [http://qchasm.org/AaronTools/achiral_ligands.php Achiral Ligands]
-* [http://qchasm.org/AaronTools/organocatalysts.php Organocatalysts]
-* [http://qchasm.org/AaronTools/substituents.php Substituents]
+* [http://qchasm.wheelergroupresearch.com/AaronTools/chiral_ligands.php Chiral Ligands]
+* [http://qchasm.wheelergroupresearch.com/AaronTools/achiral_ligands.php Achiral Ligands]
+* [http://qchasm.wheelergroupresearch.com/AaronTools/organocatalysts.php Organocatalysts]
+* [http://qchasm.wheelergroupresearch.com/AaronTools/substituents.php Substituents]
