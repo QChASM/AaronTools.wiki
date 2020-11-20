@@ -12,7 +12,7 @@ Future tutorials will focus on programming with AaronTools.
 #Math::MatrixReal
 #Math::Vector::Real
 
-If you need help or have questions/comments about AaronTools, please contact us at catalysttrends@uga.edu
+If you need help or have questions/comments about AaronTools, please contact us at qchasm@uga.edu
 
 =Limitations=
 AaronTools has a number of utilities for parsing Gaussian09 and Gaussian16 output files.
@@ -33,7 +33,7 @@ Information on the structures in these libraries can be found below.
 Additionally, custom ligands and substituents can be added to a personal library.
 See [[Creating a New Ligand Type]] and [[Creating a New Substituent Type]].
 
-* [http://catalysttrends.org/AaronTools/chiral_ligands.php Chiral Ligands]
-* [http://catalysttrends.org/AaronTools/achiral_ligands.php Achiral Ligands]
-* [http://catalysttrends.org/AaronTools/organocatalysts.php Organocatalysts]
-* [http://catalysttrends.org/AaronTools/substituents.php Substituents]
+* [http://qchasm.org/AaronTools/chiral_ligands.php Chiral Ligands]
+* [http://qchasm.org/AaronTools/achiral_ligands.php Achiral Ligands]
+* [http://qchasm.org/AaronTools/organocatalysts.php Organocatalysts]
+* [http://qchasm.org/AaronTools/substituents.php Substituents]
